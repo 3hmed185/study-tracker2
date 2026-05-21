@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة الدراسة - الفصل الدراسي الثاني 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .overall-progress {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .overall-progress h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-bar-container {
+            background: var(--bg);
+            border-radius: 15px;
+            height: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: var(--bg);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .stat-card .label {
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .subject-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .subject-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .subject-info h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .subject-info .code {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .exam-date {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .exam-date.soon {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+        }
+
+        .exam-date.done {
+            background: linear-gradient(135deg, var(--success), #16a34a);
+        }
+
+        .subject-progress {
+            margin: 20px 0;
+        }
+
+        .subject-progress .bar {
+            background: var(--bg);
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+        }
+
+        .subject-progress .fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .subject-progress .percentage {
+            text-align: center;
+            margin-top: 8px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: var(--bg);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .task-item:hover {
+            background: var(--bg-hover);
+        }
+
+        .task-item.completed {
+            opacity: 0.6;
+        }
+
+        .task-item.completed .task-name {
+            text-decoration: line-through;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            margin-left: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .task-item.completed .checkbox {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .task-item.completed .checkbox::after {
+            content: '✓';
+            color: white;
+            font-weight: 900;
+        }
+
+        .task-name {
+            flex: 1;
+            font-weight: 600;
+        }
+
+        .task-icon {
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+
+        .priority-high {
+            border-right: 4px solid var(--danger);
+        }
+
+        .priority-medium {
+            border-right: 4px solid var(--warning);
+        }
+
+        .reset-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+
+        .links-section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .links-section h2 {
+            margin-bottom: 15px;
+        }
+
+        .links-section a {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-left: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .links-section a:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 خطة الدراسة الشاملة</h1>
+            <p>الفصل الدراسي الثاني 2026 - جامعة المنوفية - كلية الحاسبات والمعلومات</p>
+        </header>
+
+        <div class="overall-progress">
+            <h2>📊 التقدم العام</h2>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="overallProgress">0%</div>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="number" id="totalSubjects">15</div>
+                    <div class="label">إجمالي المواد</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="completedTasks">0</div>
+                    <div class="label">المهام المكتملة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="totalTasks">0</div>
+                    <div class="label">إجمالي المهام</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="daysUntilExams">0</div>
+                    <div class="label">يوم على أول امتحان</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="links-section">
+            <h2>🔗 روابط مهمة</h2>
+            <a href="https://drive.google.com/drive/folders/1VK4GiK4h2Aqr_W__tvTODjtQSHJSIjWZ" target="_blank">Google Drive 1</a>
+            <a href="https://drive.google.com/drive/folders/1-vL14Lk_ZJKuOzTYZk_MLGn5yCLcIeY-" target="_blank">Google Drive 2</a>
+            <a href="Study_Plan_2026.md" target="_blank">📄 ملف الخطة</a>
+        </div>
+
+        <div class="subjects-grid" id="subjectsGrid"></div>
+
+        <button class="reset-btn" onclick="resetProgress()">🔄 إعادة تعيين التقدم</button>
+    </div>
+
+    <script>
+        const subjects = [
+            {
+                id: 'management',
+                name: 'مبادئ إدارة',
+                code: '562',
+                examDate: '2026-05-20',
+                priority: 'high',
+                tasks: [
+                    { id: 'm1', name: 'مشاهدة Chapter03 Foundation of Management', type: 'video', icon: '📺' },
+                    { id: 'm2', name: 'مشاهدة Decision Making', type: 'video', icon: '📺' },
+                    { id: 'm3', name: 'مشاهدة Management Chapter Five', type: 'video', icon: '📺' },
+                    { id: 'm4', name: 'حل entrepreneurship question bank', type: 'pdf', icon: '📄' },
+                    { id: 'm5', name: 'حل Important Questions', type: 'pdf', icon: '📄' },
+                    { id: 'm6', name: 'مراجعة الملخص الشامل', type: 'pdf', icon: '📝' },
+                    { id: 'm7', name: 'حل امتحان سابق', type: 'exam', icon: '✏️' }
+                ]
+            },
+            {
+                id: 'simulation',
+                name: 'النمذجة والمحاكاة',
+                code: '421',
+                examDate: '2026-05-21',
+                priority: 'high',
+                tasks: [
+                    { id: 's1', name: 'مراجعة Final 2019', type: 'exam', icon: '📄' },
+                    { id: 's2', name: 'مراجعة Final 2021', type: 'exam', icon: '📄' },
+                    { id: 's3', name: 'مراجعة Final 2022', type: 'exam', icon: '📄' },
+                    { id: 's4', name: 'مراجعة الـ Summaries', type: 'pdf', icon: '📝' },
+                    { id: 's5', name: 'حل امتحان سابق', type: 'exam', icon: '✏️' }
+                ]
+            },
+            {
+                id: 'discrete',
+                name: 'القضايا المتقطعة',
+                code: '593',
+                examDate: '2026-05-22',
+                priority: 'high',
+                tasks: [
+                    { id: 'd1', name: 'مراجعة رياضيات 2.pdf', type: 'pdf', icon: '📄' },
+                    { id: 'd2', name: 'مراجعة Mid Revision', type: 'pdf', icon: '📝' },
+                    { id: 'd3', name: 'حفظ الفورمولات', type: 'pdf', icon: '📐' },
+                    { id: 'd4', name: 'حل مسائل تدريبية', type: 'exam', icon: '✏️' },
+                    { id: 'd5', name: 'مراجعة قبل الامتحان', type: 'exam', icon: '🔁' }
+                ]
+            },
+            {
+                id: 'math2',
+                name: 'رياضيات 2',
+                code: '502',
+                examDate: '2026-06-01',
+                priority: 'high',
+                tasks: [
+                    { id: 'm2_1', name: 'مراجعة رياضيات 2.pdf', type: 'pdf', icon: '📄' },
+                    { id: 'm2_2', name: 'مراجعة Mid Revision', type: 'pdf', icon: '📝' },
+                    { id: 'm2_3', name: 'حل مسائل الفصل 1', type: 'exam', icon: '✏️' },
+                    { id: 'm2_4', name: 'حل مسائل الفصل 2', type: 'exam', icon: '✏️' },
+                    { id: 'm2_5', name: 'حل مسائل الفصل 3', type: 'exam', icon: '✏️' },
+                    { id: 'm2_6', name: 'مراجعة شاملة', type: 'exam', icon: '🔁' }
+                ]
+            },
+            {
+                id: 'os',
+                name: 'نظم تشغيل 1+2',
+                code: '406',
+                examDate: '2026-06-02',
+                priority: 'high',
+                tasks: [
+                    { id: 'os1', name: 'مراجعة Chapter Summaries', type: 'pdf', icon: '📝' },
+                    { id: 'os2', name: 'مراجعة Final 2019', type: 'exam', icon: '📄' },
+                    { id: 'os3', name: 'مراجعة Final 2021', type: 'exam', icon: '📄' },
+                    { id: 'os4', name: 'مراجعة Final 2022', type: 'exam', icon: '📄' },
+                    { id: 'os5', name: 'حل امتحان سابق', type: 'exam', icon: '✏️' }
+                ]
+            },
+            {
+                id: 'advanced_is',
+                name: 'مقدمة نظم معلومات',
+                code: '626',
+                examDate: '2026-06-03',
+                priority: 'medium',
+                tasks: [
+                    { id: 'ai1', name: 'مشاهدة Chapter 1', type: 'video', icon: '📺' },
+                    { id: 'ai2', name: 'مشاهدة Chapter 2', type: 'video', icon: '📺' },
+                    { id: 'ai3', name: 'مشاهدة Chapter 3', type: 'video', icon: '📺' },
+                    { id: 'ai4', name: 'مراجعة الـ Summaries', type: 'pdf', icon: '📝' },
+                    { id: 'ai5', name: 'مراجعة Finals', type: 'exam', icon: '📄' },
+                    { id: 'ai6', name: 'حل امتحان سابق', type: 'exam', icon: '✏️' }
+                ]
+            },
+            {
+                id: 'web',
+                name: 'تصميم وتطوير الويب',
+                code: '436',
+                examDate: '2026-06-04',
+                priority: 'high',
+                tasks: [
+                    { id: 'w1', name: 'مراجعة مواد Google Drive', type: 'pdf', icon: '📄' },
+                    { id: 'w2', name: 'مراجعة OPP', type: 'pdf', icon: '📝' },
+                    { id: 'w3', name: 'تطبيق عملي', type: 'exam', icon: '💻' },
+                    { id: 'w4', name: 'حل امتحان سابق', type: 'exam', icon: '✏️' }
+                ]
+            },
+            {
+                id: 'programming',
+                name: 'مبادئ برمجة',
+                code: '455',
+                examDate: '2026-06-05',
+                priority: 'high',
+                tasks: [
+                    { id: 'p1', name: 'مشاهدة دروس C++ (1-20)', type: 'video', icon: '📺' },
+                    { id: 'p2', name: 'مشاهدة دروس C++ (21-40)', type: 'video', icon: '📺' },
+                    { id: 'p3', name: 'مشاهدة دروس C++ (41-53)', type: 'video', icon: '📺' },
+                    { id: 'p4', name: 'مشاهدة Flowchart Problems', type: 'video', icon: '📺' },
+                    { id: 'p5', name: 'مراجعة مباديء1,2.pdf', type: 'pdf', icon: '📄' },
+                    { id: 'p6', name: 'كتابة كود تجريبي', type: 'exam', icon: '💻' },
+                    { id: 'p7', name: 'حل امتحان سابق', type: 'exam', icon: '✏️' }
+                ]
+            },
+            {
+                id: 'networks',
+                name: 'شبكات الحاسبات 1',
+                code: '417',
+                examDate: '2026-06-07',
+                priority: 'medium',
+                tasks: [
+                    { id: 'n1', name: 'مراجعة مواد IS', type: 'pdf', icon: '📄' },
+                    { id: 'n2', name: 'مراجعة الـ Summaries', type: 'pdf', icon: '📝' },
+                    { id: 'n3', name: 'حل امتحان سابق', type: 'exam', icon: '✏️' }
+                ]
+            },
+            {
+                id: 'electronics',
+                name: 'مقدمة إلكترونيات',
+                code: '492',
+                examDate: '2026-06-08',
+                priority: 'medium',
+                tasks: [
+                    { id: 'e1', name: 'مراجعة LAP.pdf', type: 'pdf', icon: '📄' },
+                    { id: 'e2', name: 'مراجعة Exercise 2', type: 'pdf', icon: '📝' },
+                    { id: 'e3', name: 'مراجعة SQL Sheets', type: 'pdf', icon: '📄' },
+                    { id: 'e4', name: 'مراجعة SQL Solutions', type: 'pdf', icon: '📝' },
+                    { id: 'e5', name: 'حل امتحان سابق', type: 'exam', icon: '✏️' }
+                ]
+            },
+            {
+                id: 'math1',
+                name: 'رياضيات 1',
+                code: '150',
+                examDate: '2026-06-09',
+                priority: 'medium',
+                tasks: [
+                    { id: 'm1_1', name: 'مراجعة رياضيات 2.pdf', type: 'pdf', icon: '📄' },
+                    { id: 'm1_2', name: 'حل مسائل الفصل 1', type: 'exam', icon: '✏️' },
+                    { id: 'm1_3', name: 'حل مسائل الفصل 2', type: 'exam', icon: '✏️' },
+                    { id: 'm1_4', name: 'مراجعة شاملة', type: 'exam', icon: '🔁' }
+                ]
+            },
+            {
+                id: 'probability',
+                name: 'إحصاء واحتمالات',
+                code: '511',
+                examDate: '2026-06-10',
+                priority: 'high',
+                tasks: [
+                    { id: 'pr1', name: 'مراجعة Lecture 1', type: 'pdf', icon: '📄' },
+                    { id: 'pr2', name: 'مراجعة Lecture 2', type: 'pdf', icon: '📄' },
+                    { id: 'pr3', name: 'مراجعة Lecture 3', type: 'pdf', icon: '📄' },
+                    { id: 'pr4', name: 'مراجعة Probability.pdf', type: 'pdf', icon: '📝' },
+                    { id: 'pr5', name: 'مراجعة الدليل الشامل', type: 'pdf', icon: '📄' },
+                    { id: 'pr6', name: 'مراجعة The Blueprint', type: 'pdf', icon: '📊' },
+                    { id: 'pr7', name: 'حل Revision', type: 'exam', icon: '✏️' },
+                    { id: 'pr8', name: 'حل امتحان سابق', type: 'exam', icon: '✏️' }
+                ]
+            },
+            {
+                id: 'data_structures',
+                name: 'هياكل بيانات',
+                code: '432',
+                examDate: '2026-06-11',
+                priority: 'high',
+                tasks: [
+                    { id: 'ds1', name: 'مراجعة دروس C++ المتقدمة', type: 'video', icon: '📺' },
+                    { id: 'ds2', name: 'مراجعة مباديء1,2.pdf', type: 'pdf', icon: '📄' },
+                    { id: 'ds3', name: 'كتابة كود هياكل بيانات', type: 'exam', icon: '💻' },
+                    { id: 'ds4', name: 'حل امتحان سابق', type: 'exam', icon: '✏️' }
+                ]
+            },
+            {
+                id: 'intro_computing',
+                name: 'مقدمة في الحاسبات',
+                code: '178',
+                examDate: '2026-06-13',
+                priority: 'medium',
+                tasks: [
+                    { id: 'ic1', name: 'مشاهدة IS Chapter videos', type: 'video', icon: '📺' },
+                    { id: 'ic2', name: 'مراجعة الـ Summaries', type: 'pdf', icon: '📝' },
+                    { id: 'ic3', name: 'حل امتحان سابق', type: 'exam', icon: '✏️' }
+                ]
+            },
+            {
+                id: 'accounting',
+                name: 'برمجة حسابيات',
+                code: '404+501',
+                examDate: '2026-06-14',
+                priority: 'medium',
+                tasks: [
+                    { id: 'a1', name: 'مراجعة LAP.pdf', type: 'pdf', icon: '📄' },
+                    { id: 'a2', name: 'مراجعة LAP.accdb', type: 'pdf', icon: '💾' },
+                    { id: 'a3', name: 'مراجعة SQL Solutions', type: 'pdf', icon: '📝' },
+                    { id: 'a4', name: 'تطبيق عملي', type: 'exam', icon: '💻' },
+                    { id: 'a5', name: 'حل امتحان سابق', type: 'exam', icon: '✏️' }
+                ]
+            }
+        ];
+
+        let progress = {};
+
+        function loadProgress() {
+            const saved = localStorage.getItem('studyProgress');
+            if (saved) {
+                progress = JSON.parse(saved);
+            }
+        }
+
+        function saveProgress() {
+            localStorage.setItem('studyProgress', JSON.stringify(progress));
+        }
+
+        function toggleTask(subjectId, taskId) {
+            const key = subjectId + '_' + taskId;
+            progress[key] = !progress[key];
+            saveProgress();
+            updateUI();
+        }
+
+        function getSubjectProgress(subject) {
+            const completed = subject.tasks.filter(t => progress[subject.id + '_' + t.id]).length;
+            return Math.round((completed / subject.tasks.length) * 100);
+        }
+
+        function getOverallProgress() {
+            let total = 0;
+            let completed = 0;
+            subjects.forEach(s => {
+                total += s.tasks.length;
+                completed += s.tasks.filter(t => progress[s.id + '_' + t.id]).length;
+            });
+            return { total, completed, percentage: Math.round((completed / total) * 100) };
+        }
+
+        function getDaysUntilExam(dateStr) {
+            const examDate = new Date(dateStr);
+            const today = new Date();
+            const diff = examDate - today;
+            return Math.ceil(diff / (1000 * 60 * 60 * 24));
+        }
+
+        function renderSubjects() {
+            const grid = document.getElementById('subjectsGrid');
+            grid.innerHTML = '';
+
+            subjects.forEach(subject => {
+                const daysUntil = getDaysUntilExam(subject.examDate);
+                let dateClass = '';
+                if (daysUntil <= 3) dateClass = 'soon';
+                if (daysUntil < 0) dateClass = 'done';
+
+                const progressPercent = getSubjectProgress(subject);
+
+                const card = document.createElement('div');
+                card.className = 'subject-card priority-' + subject.priority;
+                card.innerHTML = `
+                    <div class="subject-header">
+                        <div class="subject-info">
+                            <h3>${subject.name}</h3>
+                            <span class="code">كود: ${subject.code}</span>
+                        </div>
+                        <div class="exam-date ${dateClass}">
+                            ${subject.examDate.split('-').reverse().join('/')}
+                        </div>
+                    </div>
+                    <div class="subject-progress">
+                        <div class="bar">
+                            <div class="fill" style="width: ${progressPercent}%"></div>
+                        </div>
+                        <div class="percentage">${progressPercent}% مكتمل</div>
+                    </div>
+                    <ul class="task-list">
+                        ${subject.tasks.map(task => `
+                            <li class="task-item ${progress[subject.id + '_' + task.id] ? 'completed' : ''}" 
+                                onclick="toggleTask('${subject.id}', '${task.id}')">
+                                <div class="checkbox"></div>
+                                <span class="task-name">${task.name}</span>
+                                <span class="task-icon">${task.icon}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function updateUI() {
+            const overall = getOverallProgress();
+            document.getElementById('overallProgress').style.width = overall.percentage + '%';
+            document.getElementById('overallProgress').textContent = overall.percentage + '%';
+            document.getElementById('completedTasks').textContent = overall.completed;
+            document.getElementById('totalTasks').textContent = overall.total;
+
+            const firstExam = subjects[0].examDate;
+            document.getElementById('daysUntilExams').textContent = getDaysUntilExam(firstExam);
+
+            renderSubjects();
+        }
+
+        function resetProgress() {
+            if (confirm('هل أنت متأكد من إعادة تعيين كل التقدم؟')) {
+                progress = {};
+                saveProgress();
+                updateUI();
+            }
+        }
+
+        // Initialize
+        loadProgress();
+        updateUI();
+    </script>
+</body>
+</html>
